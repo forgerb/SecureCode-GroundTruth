@@ -1,0 +1,16 @@
+{
+  "experiment_id": "GH002-RULESET-20261215",
+  "capture_date_utc": "2026-12-15",
+  "repository": "forgerb/SecureCode-GT-Unprotected",
+  "default_branch": "main",
+  "default_branch_protected": false,
+  "experimental_branch": "gt-ruleset-experiment",
+  "experimental_branch_protected": true,
+  "ruleset_id": 29553521,
+  "ruleset_enforcement": "active",
+  "ruleset_target_ref": "refs/heads/gt-ruleset-experiment",
+  "active_rule_types": ["deletion"],
+  "classic_protection_endpoint_status": 404,
+  "classic_protection_message": "Branch not protected",
+  "classification": "controlled real GitHub observation; not a GH-002 default-branch product evaluation"
+}
