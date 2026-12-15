@@ -18,10 +18,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Medalcode/SecureCode
-          ref: e0e44956e78eebe1b724c620d8f14d9ebfec6ea8
+          ref: bb7b556df4614a7f681f8c891f2054edc7eb11e4
           path: SecureCodeV3
       - run: pip install pytest -e ./SecureCodeV3
       - run: python -m pytest tests/unit/test_gh002_effective_oracle.py -v
+      - name: Test frozen GH-002 v3 HTTP cases
+        env:
+          RUN_GH002_V3_SYNTHETIC: "1"
+        run: python -m pytest tests/http/test_gh002_v3_synthetic.py -v
       - run: python benchmark/run_gh002_effective_v3.py --product-repo ./SecureCodeV3 > gh002-v3-domain.json
       - uses: actions/upload-artifact@v4
         with:
