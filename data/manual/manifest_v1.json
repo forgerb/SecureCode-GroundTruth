@@ -1,0 +1,8 @@
+{
+  "version": "1.0",
+  "hash_algorithm": "SHA-256",
+  "files": {
+    "blind_cases_v1.json": "e14f3aa38ba09aa4136b08127c81bea03aa112548293c04696b6925eff6b4d9b",
+    "response_template.csv": "36dc780cc31fc106f0227e59397c429b10b3e90899a1e9edd85d181c478a8044"
+  }
+}

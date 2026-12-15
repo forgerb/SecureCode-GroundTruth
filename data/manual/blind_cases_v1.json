@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "classification": "synthetic, not an executed manual study",
+  "cases": [
+    {"case_id":"MAN-001","control":"GH-001","evidence":{"required_review_approvals":2,"dismiss_stale_reviews":true}},
+    {"case_id":"MAN-002","control":"GH-001","evidence":{"required_review_approvals":null,"dismiss_stale_reviews":false}},
+    {"case_id":"MAN-003","control":"GH-001","evidence":{"required_review_approvals":2,"dismiss_stale_reviews":null}},
+    {"case_id":"MAN-004","control":"GH-002","evidence":{"default_branch":"main","protection_enabled":true}},
+    {"case_id":"MAN-005","control":"GH-002","evidence":{"default_branch":"main","protection_enabled":false}},
+    {"case_id":"MAN-006","control":"GH-002","evidence":{"default_branch":"main","protection_enabled":null}},
+    {"case_id":"MAN-007","control":"GH-003","evidence":{"branch":"main","required_signatures_enabled":true}},
+    {"case_id":"MAN-008","control":"GH-003","evidence":{"branch":"main","required_signatures_enabled":false}},
+    {"case_id":"MAN-009","control":"GH-003","evidence":{"branch":"main","required_signatures_enabled":null}}
+  ]
+}

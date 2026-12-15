@@ -67,7 +67,7 @@ jobs:
         run: python scripts/check_draft_gh001_v2.py
       - name: Execute internally approved v2 benchmark
         if: always()
-        run: python benchmark/run_v2.py --product-repo ./SecureCode > v2-diagnostic.json
+        run: python benchmark/run_v2.py --product-repo ./SecureCode --require-all-controls > v2-diagnostic.json
       - name: Generate diagnostic report
         if: always()
         run: |

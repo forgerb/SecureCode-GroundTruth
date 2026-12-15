@@ -33,7 +33,27 @@ def test_gh001_three_state_and_truth_table(a, d, expected):
 
 
 def test_v2_oracles_detect_representative_mutations():
-    # Complete-evidence-first and inverted/unknown-as-pass mutants must disagree.
-    assert gh001(None, False) != "UNKNOWN"
-    for value, mutated in [(True, "FAIL"), (False, "PASS"), (None, "PASS")]:
-        assert gh003({"required_signatures_enabled": value}) != mutated
+    def incomplete_first(a, d):
+        return "UNKNOWN" if a is None or d is None else ("PASS" if a >= 2 and d else "FAIL")
+
+    def threshold_three(a, d):
+        return "FAIL" if (a is not None and a < 3) or d is False else ("UNKNOWN" if a is None or d is None else "PASS")
+
+    def invert_signature(value):
+        return "UNKNOWN" if value is None else ("FAIL" if value else "PASS")
+
+    def unknown_as_pass(value):
+        return "FAIL" if value is False else "PASS"
+
+    gh001_cases = [(None, False), (1, None), (2, True), (3, True)]
+    gh003_cases = [True, False, None]
+    for mutant in (incomplete_first, threshold_three):
+        assert any(mutant(a, d) != gh001(a, d) for a, d in gh001_cases)
+    for mutant in (invert_signature, unknown_as_pass):
+        assert any(mutant(v) != gh003({"required_signatures_enabled": v}) for v in gh003_cases)
+
+
+@pytest.mark.parametrize("approvals,dismiss", [(True, True), (-1, True), ("2", True), (2, 1), (2, "true")])
+def test_gh001_rejects_invalid_evidence(approvals, dismiss):
+    with pytest.raises(ValueError):
+        gh001(approvals, dismiss)

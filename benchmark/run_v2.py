@@ -1,5 +1,6 @@
 """Run the internally approved v2 oracle without altering historical artifacts."""
 import argparse
+import importlib.util
 import json
 from pathlib import Path
 import subprocess
@@ -30,12 +31,16 @@ def run(product_repo):
         if len(cases) != spec["cases"]:
             raise ValueError(f"Case count mismatch: {path}")
         if control == "GH-003":
-            try:
-                from securecode.models.gh003 import GH003Evidence
-                from securecode.engine.evaluator import evaluate_gh003
-            except ImportError:
+            if importlib.util.find_spec("securecode.models.gh003") is None:
                 results[control] = {"status": "UNAVAILABLE", "reason": "Product does not provide GH-003"}
                 continue
+            from securecode.engine import evaluator
+            if not hasattr(evaluator, "evaluate_gh003"):
+                results[control] = {"status": "UNAVAILABLE", "reason": "Product does not expose evaluate_gh003"}
+                continue
+            else:
+                from securecode.models.gh003 import GH003Evidence
+                from securecode.engine.evaluator import evaluate_gh003
         pairs, mismatches = [], []
         for case in cases:
             if control == "GH-001":
@@ -61,10 +66,15 @@ def run(product_repo):
             "ground_truth_commit": get_git_commit(ROOT), "classification": "synthetic; internal approval; not independent external validation", "controls": results}
 
 
+def report_failed(report, require_all_controls=False):
+    return any(item.get("mismatches") or (require_all_controls and item["status"] != "EXECUTED") for item in report["controls"].values())
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--product-repo", required=True, type=Path)
+    parser.add_argument("--require-all-controls", action="store_true", help="Fail if a control is unavailable")
     args = parser.parse_args()
     report = run(args.product_repo)
     print(json.dumps(report, indent=2))
-    sys.exit(any(item.get("mismatches") for item in report["controls"].values()))
+    sys.exit(report_failed(report, args.require_all_controls))
