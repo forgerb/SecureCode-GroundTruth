@@ -71,7 +71,18 @@ class ComprehensiveMetricsResult:
     unknown_accuracy: Optional[float]
 
     def to_dict(self) -> Dict[str, Any]:
+        classes = ("PASS", "FAIL", "UNKNOWN")
+        total = self.total_cases
+        averages = {}
+        for name in ("precision", "recall", "f1"):
+            values = [getattr(self.per_class_metrics[c], name) or 0.0 for c in classes]
+            averages[name] = {
+                "macro": sum(values) / 3 if total else None,
+                "weighted": sum(values[i] * self.per_class_metrics[c].support for i, c in enumerate(classes)) / total if total else None,
+                "micro": self.matched_cases / total if total else None,
+            }
         return {
+            "multiclass_averages": averages,
             "total_cases": self.total_cases,
             "matched_cases": self.matched_cases,
             "mismatched_cases": self.mismatched_cases,

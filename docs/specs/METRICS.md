@@ -141,3 +141,6 @@ This example is based on the 6 empirically validated GH-001 Ground Truth cases. 
 - **GH-001 Specification**: `docs/specs/GH-001.md`
 - **Ground Truth**: `data/ground_truth/gh001_ground_truth.json`
 - **Integration Test**: `tests/integration/test_ground_truth.py`
+# Multiclass averages added to generated reports
+
+Macro is the unweighted mean over PASS, FAIL and UNKNOWN; weighted is the mean weighted by expected-class support. Undefined individual class values contribute zero to these averages. Micro precision, recall and F1 equal accuracy for single-label multiclass classification. Empty samples yield null averages. Historical artifacts remain unchanged.
