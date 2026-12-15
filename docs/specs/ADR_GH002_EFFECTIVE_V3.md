@@ -1,0 +1,11 @@
+# ADR: GH-002 protección efectiva, contrato v3
+
+Estado: aprobado internamente por el responsable del proyecto el 15 de diciembre de 2026; implementación de adquisición y validación empírica pendientes. No se atribuye revisión independiente ni se modifican las versiones y evidencias históricas.
+
+GH-002 requiere un flujo obligatorio de pull requests con al menos una revisión requerida. GH-001 evalúa la calidad de revisión: mínimo dos aprobaciones y descarte de revisiones obsoletas. GH-003 verifica la exigencia de commits firmados. Una regla aislada de eliminación o force push, `protected: true`, o una política deshabilitada no demuestra cumplimiento.
+
+La evidencia v3 distingue existencia de rama, completitud de adquisición, PR obligatorio, revisión requerida y bypass no acotado o indeterminado. Con rama y evidencia completas, ausencia de bypass no acotado y ambos requisitos confirmados, PASS. Con evidencia completa y sin bypass no acotado, la ausencia de cualquiera de los dos requisitos produce FAIL. Rama inexistente o no observable, adquisición incompleta o bypass no acotado o no observable producen UNKNOWN. Errores de transporte y 5xx son errores técnicos HTTP 502 y no entran en la matriz de clasificación.
+
+Administradores, actores de bypass y excepciones deben identificarse y considerarse al normalizar evidencia. Como decisión conservadora inicial, una excepción no acotada o cuya extensión no pueda determinarse impide PASS y produce UNKNOWN; no se presume que todas las excepciones sean incumplimiento. Se requiere definir y verificar el alcance de actores y permisos antes de interpretar una excepción como acotada. La adquisición de reglas debe contemplar reglas clásicas y rulesets activos aplicables, herencia y paginación, sin tratar 404 ambiguos como ausencia; la existencia de rama se verifica por separado. Ninguna prueba de este repositorio autoriza modificar repositorios evaluados.
+
+El dataset sintético v3 está congelado mediante `benchmark/manifest_gh002_v3.json`. Es una especificación de referencia independiente del código del producto, no una demostración de adquisición real. Los escenarios de administración, bypass y reglas múltiples requieren experimentos y revisión antes de afirmar cobertura operativa completa.

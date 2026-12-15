@@ -1,0 +1,21 @@
+{
+  "dataset_version": "3.0.0-internal",
+  "classification": "synthetic",
+  "cases": [
+    {"case_id":"GH002-V3-001","scenario":"classic_review_required","evidence":{"branch_exists":true,"evidence_complete":true,"pr_required":true,"review_required":true,"unbounded_bypass":false},"expected_status":"PASS"},
+    {"case_id":"GH002-V3-002","scenario":"ruleset_review_required","evidence":{"branch_exists":true,"evidence_complete":true,"pr_required":true,"review_required":true,"unbounded_bypass":false},"expected_status":"PASS"},
+    {"case_id":"GH002-V3-003","scenario":"multiple_rulesets_effective","evidence":{"branch_exists":true,"evidence_complete":true,"pr_required":true,"review_required":true,"unbounded_bypass":false},"expected_status":"PASS"},
+    {"case_id":"GH002-V3-004","scenario":"deletion_only","evidence":{"branch_exists":true,"evidence_complete":true,"pr_required":false,"review_required":false,"unbounded_bypass":false},"expected_status":"FAIL"},
+    {"case_id":"GH002-V3-005","scenario":"force_push_only","evidence":{"branch_exists":true,"evidence_complete":true,"pr_required":false,"review_required":false,"unbounded_bypass":false},"expected_status":"FAIL"},
+    {"case_id":"GH002-V3-006","scenario":"pr_without_review","evidence":{"branch_exists":true,"evidence_complete":true,"pr_required":true,"review_required":false,"unbounded_bypass":false},"expected_status":"FAIL"},
+    {"case_id":"GH002-V3-007","scenario":"disabled_ruleset_only","evidence":{"branch_exists":true,"evidence_complete":true,"pr_required":false,"review_required":false,"unbounded_bypass":false},"expected_status":"FAIL"},
+    {"case_id":"GH002-V3-008","scenario":"confirmed_absence","evidence":{"branch_exists":true,"evidence_complete":true,"pr_required":false,"review_required":false,"unbounded_bypass":false},"expected_status":"FAIL"},
+    {"case_id":"GH002-V3-009","scenario":"missing_branch","evidence":{"branch_exists":false,"evidence_complete":true,"pr_required":false,"review_required":false,"unbounded_bypass":false},"expected_status":"UNKNOWN"},
+    {"case_id":"GH002-V3-010","scenario":"insufficient_permissions","evidence":{"branch_exists":true,"evidence_complete":false,"pr_required":null,"review_required":null,"unbounded_bypass":null},"expected_status":"UNKNOWN"},
+    {"case_id":"GH002-V3-011","scenario":"ambiguous_404","evidence":{"branch_exists":true,"evidence_complete":false,"pr_required":null,"review_required":null,"unbounded_bypass":null},"expected_status":"UNKNOWN"},
+    {"case_id":"GH002-V3-012","scenario":"pagination_incomplete","evidence":{"branch_exists":true,"evidence_complete":false,"pr_required":true,"review_required":true,"unbounded_bypass":null},"expected_status":"UNKNOWN"},
+    {"case_id":"GH002-V3-013","scenario":"bypass_unbounded","evidence":{"branch_exists":true,"evidence_complete":true,"pr_required":true,"review_required":true,"unbounded_bypass":true},"expected_status":"UNKNOWN"},
+    {"case_id":"GH002-V3-014","scenario":"bypass_unknown","evidence":{"branch_exists":true,"evidence_complete":true,"pr_required":true,"review_required":true,"unbounded_bypass":null},"expected_status":"UNKNOWN"},
+    {"case_id":"GH002-V3-015","scenario":"branch_existence_unknown","evidence":{"branch_exists":null,"evidence_complete":false,"pr_required":null,"review_required":null,"unbounded_bypass":null},"expected_status":"UNKNOWN"}
+  ]
+}
