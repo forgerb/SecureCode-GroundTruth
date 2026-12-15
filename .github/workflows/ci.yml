@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Medalcode/SecureCode
-          ref: 816631828f28ae4527e973e5038c2314b4686361
+          ref: a1a34e26141a7cb04d52cd7df39f49c1e1787ab4
           path: SecureCodeV3
       - run: pip install pytest -e ./SecureCodeV3
       - run: python -m pytest tests/unit/test_gh002_effective_oracle.py -v
