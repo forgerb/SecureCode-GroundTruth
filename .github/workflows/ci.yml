@@ -73,6 +73,11 @@ jobs:
         env:
           RUN_GH003_HTTP: "1"
         run: python -m pytest tests/http/test_gh003_http.py -v --junitxml=gh003-http-results.xml
+      - name: Diagnose GH-002 HTTP with simulated GitHub
+        if: always()
+        env:
+          RUN_GH002_HTTP: "1"
+        run: python -m pytest tests/http/test_gh002_http.py -v --junitxml=gh002-http-results.xml
       - name: Generate diagnostic report
         if: always()
         run: |
@@ -89,4 +94,5 @@ jobs:
             artifacts/ground_truth_validation.md
             v2-diagnostic.json
             gh003-http-results.xml
+            gh002-http-results.xml
           if-no-files-found: warn
