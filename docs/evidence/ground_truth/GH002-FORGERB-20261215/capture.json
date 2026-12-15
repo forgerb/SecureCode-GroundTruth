@@ -1,0 +1,11 @@
+{
+  "case_id": "OBS-GH002-FORGERB-20261215-02",
+  "captured_at_utc": "2026-12-15T03:40:04Z",
+  "method": "GET",
+  "endpoint": "/repos/forgerb/SecureCode-GroundTruth/branches/main/protection",
+  "http_status": 404,
+  "github_request_id": "EB05:34676D:8BE9D6:EE0ACE:6B20B694",
+  "authentication": "GitHub CLI authenticated; credentials and sensitive headers omitted",
+  "body_file": "protection_response.json",
+  "capture_method": "Response body transcribed from GitHub CLI output; JSON formatting normalized."
+}
