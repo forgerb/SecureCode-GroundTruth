@@ -76,9 +76,10 @@ def run_benchmark(repo_root: Optional[Path] = None) -> Dict[str, Any]:
         repo_root = Path(__file__).resolve().parent.parent
 
     gt_commit = get_git_commit(repo_root)
-    # Check parent SecureCode repo commit if available
-    securecode_repo = repo_root.parent / "SecureCode"
-    sc_commit = get_git_commit(securecode_repo)
+    # CI checks out the product inside this repository; local setups may use a sibling.
+    candidates = (repo_root / "SecureCode", repo_root.parent / "SecureCode")
+    securecode_repo = next((path for path in candidates if (path / ".git").exists()), None)
+    sc_commit = get_git_commit(securecode_repo) if securecode_repo else "unknown"
     product_version = get_product_version("securecode")
 
     # Load and validate datasets

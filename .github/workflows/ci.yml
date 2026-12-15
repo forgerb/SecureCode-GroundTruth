@@ -60,4 +60,20 @@ jobs:
           ref: main
           path: SecureCode
       - run: pip install pytest -e ./SecureCode
-      - run: python -m pytest tests/ -v
+      - name: Run compatibility tests
+        run: python -m pytest tests/ -v
+      - name: Generate diagnostic report
+        if: always()
+        run: |
+          rm -f artifacts/ground_truth_validation.json artifacts/ground_truth_validation.md
+          python benchmark/run_benchmark.py
+          cat artifacts/ground_truth_validation.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish diagnostic report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: current-product-diagnostic
+          path: |
+            artifacts/ground_truth_validation.json
+            artifacts/ground_truth_validation.md
+          if-no-files-found: warn
