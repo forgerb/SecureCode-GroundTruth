@@ -68,6 +68,11 @@ jobs:
       - name: Execute internally approved v2 benchmark
         if: always()
         run: python benchmark/run_v2.py --product-repo ./SecureCode --require-all-controls > v2-diagnostic.json
+      - name: Diagnose GH-003 HTTP with simulated GitHub
+        if: always()
+        env:
+          RUN_GH003_HTTP: "1"
+        run: python -m pytest tests/http/test_gh003_http.py -v --junitxml=gh003-http-results.xml
       - name: Generate diagnostic report
         if: always()
         run: |
@@ -83,4 +88,5 @@ jobs:
             artifacts/ground_truth_validation.json
             artifacts/ground_truth_validation.md
             v2-diagnostic.json
+            gh003-http-results.xml
           if-no-files-found: warn
