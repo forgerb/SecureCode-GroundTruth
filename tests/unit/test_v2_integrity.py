@@ -18,7 +18,7 @@ def test_v2_manifest_integrity_and_oracles():
             assert all(gh003(c) == c["expected_status"] for c in cases)
         if control == "GH-001":
             changes = [c for c in cases if gh001(c["evidence"]["required_review_approvals"], c["evidence"]["dismiss_stale_reviews"]) != c["expected_status"]]
-            assert len(changes) == 14
+            assert not changes
 
 
 def test_unavailable_control_is_failure_when_required():

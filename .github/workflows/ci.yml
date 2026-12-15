@@ -22,6 +22,10 @@ jobs:
           path: SecureCodeV3
       - run: pip install pytest -e ./SecureCodeV3
       - run: python -m pytest tests/unit/test_gh002_effective_oracle.py -v
+      - name: Verify internally approved GH-001 v2 dataset
+        run: python -m pytest tests/unit/test_gh001_v2_dataset.py -v
+      - name: Run internally approved v2 benchmark
+        run: python benchmark/run_v2.py --product-repo ./SecureCodeV3 --require-all-controls > v2-candidate.json
       - name: Test frozen GH-002 v3 HTTP cases
         env:
           RUN_GH002_V3_SYNTHETIC: "1"
@@ -30,7 +34,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: gh002-v3-domain
-          path: gh002-v3-domain.json
+          path: |
+            gh002-v3-domain.json
+            v2-candidate.json
           if-no-files-found: error
 
   validate:

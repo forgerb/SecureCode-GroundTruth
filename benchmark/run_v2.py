@@ -48,7 +48,9 @@ def run(product_repo):
         for case in cases:
             if control == "GH-001":
                 e = case["evidence"]
-                expected = gh001(e["required_review_approvals"], e["dismiss_stale_reviews"])
+                expected = case["expected_status"]
+                if expected != gh001(e["required_review_approvals"], e["dismiss_stale_reviews"]):
+                    raise ValueError(f"GH-001 v2 oracle mismatch: {case['case_id']}")
                 actual = evaluate_case_gh001(case).value
             elif control == "GH-002":
                 evidence = case["evidence"]
