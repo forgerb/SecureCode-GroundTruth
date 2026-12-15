@@ -1,0 +1,9 @@
+{
+  "benchmark_version": "2.0.0-internal",
+  "approval": "internal-owner-2026-12-15",
+  "datasets": {
+    "GH-001": {"path": "data/ground_truth/gh001_benchmark_105.json", "sha256": "8319425d25a1b251f680282495e22a11043093397cf36afcd88a77a1529d7947", "cases": 105},
+    "GH-002": {"path": "data/ground_truth/gh002_ground_truth.json", "sha256": "c285dc542d0f97de0507f71aa601484055a80e6b34d060fb2529c5d4dfbaca13", "cases": 100},
+    "GH-003": {"path": "data/draft/gh003_cases.json", "sha256": "d4696cb64c63ae1342155761727c0b67b7f6663f30ccc7371e48c3a7db7d33f0", "cases": 3}
+  }
+}

@@ -65,6 +65,9 @@ jobs:
       - name: Check proposed GH-001 semantics
         if: always()
         run: python scripts/check_draft_gh001_v2.py
+      - name: Execute internally approved v2 benchmark
+        if: always()
+        run: python benchmark/run_v2.py --product-repo ./SecureCode > v2-diagnostic.json
       - name: Generate diagnostic report
         if: always()
         run: |
@@ -79,4 +82,5 @@ jobs:
           path: |
             artifacts/ground_truth_validation.json
             artifacts/ground_truth_validation.md
+            v2-diagnostic.json
           if-no-files-found: warn

@@ -30,3 +30,10 @@ def test_gh003_rejects_missing_field():
 ])
 def test_gh001_three_state_and_truth_table(a, d, expected):
     assert gh001(a, d) == expected
+
+
+def test_v2_oracles_detect_representative_mutations():
+    # Complete-evidence-first and inverted/unknown-as-pass mutants must disagree.
+    assert gh001(None, False) != "UNKNOWN"
+    for value, mutated in [(True, "FAIL"), (False, "PASS"), (None, "PASS")]:
+        assert gh003({"required_signatures_enabled": value}) != mutated
