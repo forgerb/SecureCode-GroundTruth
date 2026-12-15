@@ -2,7 +2,7 @@
 
 **Control ID:** GH-002  
 **Category:** Source Code Management / Branch Protection  
-**Document Version:** 1.0  
+**Document Version:** 1.1 (corrección de adquisición; decisión interna)  
 **Authority:** Medalcode / securecode-ground-truth  
 
 ---
@@ -65,7 +65,7 @@ $$\text{Oracle}_{\text{GH-002}}(B, P) = \begin{cases}
 
 ## 6. Real-World GitHub API Evidence Acquisition Semantics
 
-GitHub's REST API requires sequential verification to eliminate ambiguity regarding HTTP status codes (specifically `404 Not Found`):
+GitHub's REST API requires sequential verification, but confirming that a branch exists does not establish permission to inspect its protection. An ambiguous `404` alone cannot establish absence of protection:
 
 ```text
 Step 1: Discover Default Branch
@@ -81,11 +81,11 @@ GET /repos/{owner}/{repo}/branches/{default_branch}
 Step 3: Check Protection Rules
 GET /repos/{owner}/{repo}/branches/{default_branch}/protection
   ├── 200 OK        ──► protection_enabled = True  (PASS)
-  ├── 404 Not Found ──► protection_enabled = False (FAIL) 
-  │                     [Confirmed branch exists in Step 2; 404 means unprotected]
+  ├── 404 Not Found ──► protection_enabled = None (UNKNOWN)
+  │                     [Insufficient permission may also produce 404]
   └── 401/403       ──► protection_enabled = None  (UNKNOWN)
                         [Requires authentication; unobservable without token]
 ```
 
 ### Empirical Operational Note
-The endpoint `/branches/{default_branch}/protection` strictly requires an authenticated GitHub token even for public repositories. Consequently, empirical execution without `GITHUB_TOKEN` yields HTTP 401/403, correctly triggering an **`UNKNOWN`** classification rather than a false violation (`FAIL`).
+When the available evidence does not demonstrate the protection state, including ambiguous permission failures, the result is UNKNOWN. Confirmed absence may produce FAIL only when supported by sufficient independent contextual evidence; an accessible branch and a 404 alone are insufficient. Runtime handling of rulesets and access needs further validation. Historical datasets and results are unchanged. This corrects the previous document's overconfident interpretation of 404; see `docs/evidence/GH002_DISCREPANCY_REVIEW.md`.

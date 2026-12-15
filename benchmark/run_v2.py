@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from benchmark.dataset_validator import compute_file_sha256, load_dataset
 from benchmark.metrics import calculate_comprehensive_metrics
-from benchmark.oracles_v2 import gh001, gh003
+from benchmark.oracles_v2 import gh001, gh002, gh003
 from benchmark.runner import evaluate_case_gh001, evaluate_case_gh002, get_git_commit
 
 
@@ -51,10 +51,8 @@ def run(product_repo):
                 expected = gh001(e["required_review_approvals"], e["dismiss_stale_reviews"])
                 actual = evaluate_case_gh001(case).value
             elif control == "GH-002":
-                value = case["evidence"]["protection_enabled"]
-                if value is not None and type(value) is not bool:
-                    raise ValueError("Invalid GH-002 evidence")
-                expected = "UNKNOWN" if value is None else ("PASS" if value else "FAIL")
+                evidence = case["evidence"]
+                expected = gh002(evidence["default_branch"], evidence["protection_enabled"])
                 actual = evaluate_case_gh002(case).value
             else:
                 expected = gh003(case)

@@ -94,3 +94,11 @@ def test_real_github_client_translates_5xx(monkeypatch):
     monkeypatch.setattr("urllib.request.urlopen", fail)
     with pytest.raises(RuntimeError, match="500"):
         UrllibGitHubHttpClient().get_json("/repos/example/repo", {})
+
+
+@pytest.mark.parametrize("protection", [True, False])
+def test_normalized_evidence_without_branch_is_unknown(protection):
+    """Oracle 1.1 requires a target branch; diagnostic against the actual engine."""
+    from securecode.engine.evaluator import evaluate_gh002
+    from securecode.models.gh002 import GH002Evidence
+    assert evaluate_gh002(GH002Evidence(default_branch="", protection_enabled=protection)).value == "UNKNOWN"

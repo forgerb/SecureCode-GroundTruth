@@ -22,3 +22,16 @@ def gh003(evidence):
     if type(value) is not bool:
         raise ValueError("required_signatures_enabled must be boolean or None")
     return "PASS" if value else "FAIL"
+
+
+def gh002(branch, protection_enabled):
+    """Evaluate normalized evidence; unknown branch cannot identify the target."""
+    if protection_enabled is not None and type(protection_enabled) is not bool:
+        raise ValueError("protection_enabled must be boolean or None")
+    if branch is None or branch == "":
+        return "UNKNOWN"
+    if not isinstance(branch, str):
+        raise ValueError("default_branch must be a string or None")
+    if protection_enabled is None:
+        return "UNKNOWN"
+    return "PASS" if protection_enabled else "FAIL"

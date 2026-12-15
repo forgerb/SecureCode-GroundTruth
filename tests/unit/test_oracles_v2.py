@@ -1,5 +1,5 @@
 import pytest
-from benchmark.oracles_v2 import gh001, gh003
+from benchmark.oracles_v2 import gh001, gh002, gh003
 
 
 @pytest.mark.parametrize("a,d,expected", [(2, True, "PASS"), (1, None, "FAIL"), (None, False, "FAIL"), (2, None, "UNKNOWN"), (None, None, "UNKNOWN")])
@@ -57,3 +57,14 @@ def test_v2_oracles_detect_representative_mutations():
 def test_gh001_rejects_invalid_evidence(approvals, dismiss):
     with pytest.raises(ValueError):
         gh001(approvals, dismiss)
+
+
+@pytest.mark.parametrize("branch,protection,expected", [("main", True, "PASS"), ("main", False, "FAIL"), ("main", None, "UNKNOWN"), ("", True, "UNKNOWN"), (None, False, "UNKNOWN")])
+def test_gh002_requires_identifiable_branch(branch, protection, expected):
+    assert gh002(branch, protection) == expected
+
+
+@pytest.mark.parametrize("branch,protection", [("main", 1), ("main", "false"), (123, True)])
+def test_gh002_rejects_invalid_types(branch, protection):
+    with pytest.raises(ValueError):
+        gh002(branch, protection)
