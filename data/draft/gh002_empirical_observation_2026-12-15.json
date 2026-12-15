@@ -1,0 +1,19 @@
+{
+  "case_id": "OBS-GH002-FORGERB-20261215-01",
+  "control_id": "GH-002",
+  "case_type": "empirical_observation",
+  "observed_at_utc": "2026-12-15T03:22:01Z",
+  "repository": "forgerb/SecureCode-GroundTruth",
+  "observations": {
+    "repository_http_status": 200,
+    "default_branch": "main",
+    "branch_http_status": 200,
+    "branch_protected": false,
+    "protection_http_status": 404,
+    "protection_message": "Branch not protected"
+  },
+  "evidence": {"default_branch": "main", "protection_enabled": null},
+  "expected_status": "UNKNOWN",
+  "rationale": "The adapter contract treats protection endpoint 404 as inconclusive, including when branch metadata is available.",
+  "evidence_reference": "docs/evidence/ground_truth/gh002-forgerb-2026-12-15.md"
+}
