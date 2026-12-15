@@ -10,3 +10,11 @@ def test_recorded_real_capability_observations_are_unchanged():
     assert len({item["case_id"] for item in data["cases"]}) == 4
     assert all(item["reference"] == item["actual"] for item in data["cases"])
     assert {item["actual"] for item in data["cases"]} == {"FAIL", "UNKNOWN"}
+
+
+def test_recorded_second_capability_experiment_is_unchanged():
+    path = Path(__file__).resolve().parents[2] / "data/empirical/gh002_v3_capability_5baede3.json"
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == "ee294b17bc53af698e915b410b28f4c6a6b62ca780b514b2cdeab2470eb19da4"
+    cases = json.loads(path.read_text(encoding="utf-8"))["cases"]
+    assert len(cases) == len({item["case_id"] for item in cases}) == 6
+    assert all(item["reference"] == item["actual"] for item in cases)
