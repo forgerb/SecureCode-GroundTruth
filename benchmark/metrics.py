@@ -117,8 +117,9 @@ def calculate_3x3_confusion_matrix(
     for expected, predicted in cases:
         exp_str = _coerce_status_str(expected)
         act_str = _coerce_status_str(predicted)
-        if exp_str in matrix and act_str in matrix[exp_str]:
-            matrix[exp_str][act_str] += 1
+        if exp_str not in matrix or act_str not in matrix:
+            raise ValueError(f"Invalid classification pair: {exp_str!r}, {act_str!r}")
+        matrix[exp_str][act_str] += 1
 
     return matrix
 
@@ -173,10 +174,8 @@ def calculate_metrics(
     recall = tp / recall_denom if recall_denom > 0 else None
 
     f1 = None
-    if precision is not None and recall is not None:
-        f1_denom = precision + recall
-        if f1_denom > 0:
-            f1 = 2 * precision * recall / f1_denom
+    if precision is not None and recall is not None and precision + recall > 0:
+        f1 = 2 * precision * recall / (precision + recall)
 
     unknown_accuracy = unknown_correct / total_expected_unknown if total_expected_unknown > 0 else None
 
@@ -225,7 +224,7 @@ def calculate_comprehensive_metrics(
         pred_total = sum(cm[row][cls] for row in ("PASS", "FAIL", "UNKNOWN"))
         prec = (correct / pred_total) if pred_total > 0 else None
         rec = (correct / support) if support > 0 else None
-        f1 = (2 * prec * rec / (prec + rec)) if (prec is not None and rec is not None and (prec + rec) > 0) else None
+        f1 = (2 * correct / (support + pred_total)) if (support + pred_total) > 0 else None
 
         per_class[cls] = ClassMetrics(
             support=support,

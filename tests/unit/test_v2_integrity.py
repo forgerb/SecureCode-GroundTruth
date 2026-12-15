@@ -22,7 +22,7 @@ def test_v2_manifest_integrity_and_oracles():
 
 
 def test_unavailable_control_is_failure_when_required():
-    report = {"controls": {"GH-003": {"status": "UNAVAILABLE"}}}
+    report = {"controls": {"GH-001": {"status": "EXECUTED"}, "GH-002": {"status": "EXECUTED"}, "GH-003": {"status": "UNAVAILABLE"}}}
     assert report_failed(report, require_all_controls=True)
     assert not report_failed(report, require_all_controls=False)
 
@@ -30,3 +30,7 @@ def test_unavailable_control_is_failure_when_required():
 def test_mismatch_is_always_failure():
     report = {"controls": {"GH-001": {"status": "EXECUTED", "mismatches": [{"case_id": "example"}]}}}
     assert report_failed(report)
+
+
+def test_missing_control_is_failure_when_all_required():
+    assert report_failed({"controls": {}}, require_all_controls=True)

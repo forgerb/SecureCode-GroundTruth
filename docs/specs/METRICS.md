@@ -144,3 +144,5 @@ This example is based on the 6 empirically validated GH-001 Ground Truth cases. 
 # Multiclass averages added to generated reports
 
 Macro is the unweighted mean over PASS, FAIL and UNKNOWN; weighted is the mean weighted by expected-class support. Undefined individual class values contribute zero to these averages. Micro precision, recall and F1 equal accuracy for single-label multiclass classification. Empty samples yield null averages. Historical artifacts remain unchanged.
+
+For each multiclass class, F1 is `2*TP/(support + predicted_count)`: it is zero when that denominator is nonzero and there are no correct predictions, and null when the class is absent from both expected and predicted outcomes. The separate historical binary F1 retains its existing null convention when precision or recall is undefined or their sum is zero. Invalid labels raise an error instead of silently disappearing from the confusion matrix. Technical errors must be reported separately from the three classification labels.

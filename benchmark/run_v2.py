@@ -30,6 +30,9 @@ def run(product_repo):
         _, cases = load_dataset(path)
         if len(cases) != spec["cases"]:
             raise ValueError(f"Case count mismatch: {path}")
+        case_ids = [case.get("case_id") for case in cases]
+        if any(not isinstance(case_id, str) or not case_id.strip() for case_id in case_ids) or len(set(case_ids)) != len(case_ids):
+            raise ValueError(f"Missing, invalid or duplicate case_id: {path}")
         if control == "GH-003":
             if importlib.util.find_spec("securecode.models.gh003") is None:
                 results[control] = {"status": "UNAVAILABLE", "reason": "Product does not provide GH-003"}
@@ -67,6 +70,8 @@ def run(product_repo):
 
 
 def report_failed(report, require_all_controls=False):
+    if require_all_controls and set(report.get("controls", {})) != {"GH-001", "GH-002", "GH-003"}:
+        return True
     return any(item.get("mismatches") or (require_all_controls and item["status"] != "EXECUTED") for item in report["controls"].values())
 
 
