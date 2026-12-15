@@ -1,0 +1,17 @@
+{
+  "experiment_id": "GH001-GH003-CONTROLLED-20261215",
+  "capture_date_utc": "2026-12-15",
+  "repository": "forgerb/SecureCode-GroundTruth",
+  "branch_commit": "32781b2de53cab7bd3f27c8aa453f4e479a8d7d4",
+  "product_commit": "3a0491ada7a1c5aa863e44d34ccb8580dbfd2ed3",
+  "cases": [
+    {"case_id":"GH001-REAL-FAIL-01","control":"GH-001","branch":"gt-experiment-protected","authentication":"admin","evidence":{"required_review_approvals":1,"dismiss_stale_reviews":true},"reference_status":"FAIL","product_status":"FAIL"},
+    {"case_id":"GH003-REAL-PASS-01","control":"GH-003","branch":"gt-experiment-protected","authentication":"admin","evidence":{"required_signatures_enabled":true},"reference_status":"PASS","product_status":"PASS"},
+    {"case_id":"GH001-REAL-PASS-01","control":"GH-001","branch":"gt-experiment-compliant","authentication":"admin","evidence":{"required_review_approvals":2,"dismiss_stale_reviews":true},"reference_status":"PASS","product_status":"PASS"},
+    {"case_id":"GH003-REAL-FAIL-01","control":"GH-003","branch":"gt-experiment-compliant","authentication":"admin","evidence":{"required_signatures_enabled":false},"reference_status":"FAIL","product_status":"FAIL"},
+    {"case_id":"GH001-REAL-UNKNOWN-01","control":"GH-001","branch":"gt-experiment-protected","authentication":"none","evidence":{"required_review_approvals":null,"dismiss_stale_reviews":null},"reference_status":"UNKNOWN","product_status":"UNKNOWN"},
+    {"case_id":"GH003-REAL-UNKNOWN-01","control":"GH-003","branch":"gt-experiment-protected","authentication":"none","evidence":{"required_signatures_enabled":null},"reference_status":"UNKNOWN","product_status":"UNKNOWN"},
+    {"case_id":"GH001-REAL-UNPROTECTED-01","control":"GH-001","branch":"gt-experiment-unprotected","authentication":"admin","evidence":{"required_review_approvals":null,"dismiss_stale_reviews":null},"reference_status":"UNKNOWN","product_status":"UNKNOWN"},
+    {"case_id":"GH003-REAL-UNPROTECTED-01","control":"GH-003","branch":"gt-experiment-unprotected","authentication":"admin","evidence":{"required_signatures_enabled":null},"reference_status":"UNKNOWN","product_status":"UNKNOWN"}
+  ]
+}
