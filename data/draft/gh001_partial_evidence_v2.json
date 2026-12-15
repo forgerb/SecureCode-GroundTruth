@@ -1,0 +1,8 @@
+[
+  {"case_id":"GH001-V2-01","evidence":{"required_review_approvals":null,"dismiss_stale_reviews":false},"expected_status":"FAIL"},
+  {"case_id":"GH001-V2-02","evidence":{"required_review_approvals":0,"dismiss_stale_reviews":null},"expected_status":"FAIL"},
+  {"case_id":"GH001-V2-03","evidence":{"required_review_approvals":1,"dismiss_stale_reviews":null},"expected_status":"FAIL"},
+  {"case_id":"GH001-V2-04","evidence":{"required_review_approvals":2,"dismiss_stale_reviews":null},"expected_status":"UNKNOWN"},
+  {"case_id":"GH001-V2-05","evidence":{"required_review_approvals":null,"dismiss_stale_reviews":true},"expected_status":"UNKNOWN"},
+  {"case_id":"GH001-V2-06","evidence":{"required_review_approvals":null,"dismiss_stale_reviews":null},"expected_status":"UNKNOWN"}
+]

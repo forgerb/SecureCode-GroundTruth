@@ -220,7 +220,7 @@ def run_benchmark(repo_root: Optional[Path] = None) -> Dict[str, Any]:
                 },
                 "empirical_pilot": {
                     "status": "BLOCKED",
-                    "blocker_reason": "GitHub API /branches/{default_branch}/protection requires token authentication",
+                    "blocker_reason": "No curated, independently reviewed GH-002 empirical pilot is included in the frozen benchmark; authenticated observations are documented separately.",
                     "cases": 0,
                     "classification": "REAL-GITHUB PILOT BLOCKED",
                 },
