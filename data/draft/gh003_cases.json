@@ -1,0 +1,5 @@
+[
+  {"case_id": "DRAFT-GH003-01", "branch": "main", "required_signatures_enabled": true, "expected_status": "PASS"},
+  {"case_id": "DRAFT-GH003-02", "branch": "main", "required_signatures_enabled": false, "expected_status": "FAIL"},
+  {"case_id": "DRAFT-GH003-03", "branch": "main", "required_signatures_enabled": null, "expected_status": "UNKNOWN"}
+]
