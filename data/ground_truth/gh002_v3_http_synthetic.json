@@ -1,0 +1,18 @@
+{
+  "version": "1.0",
+  "classification": "synthetic mocked upstream; service auth and persistence substituted",
+  "cases": [
+    {"id":"HTTP-V3-01","scenario":"classic_review","overrides":{},"expected":"PASS"},
+    {"id":"HTTP-V3-02","scenario":"classic_pr_without_reviews","overrides":{"count":0},"expected":"FAIL"},
+    {"id":"HTTP-V3-03","scenario":"classic_admin_bypass","overrides":{"admin_enforced":false},"expected":"UNKNOWN"},
+    {"id":"HTTP-V3-04","scenario":"confirmed_no_protection","overrides":{"classic_status":404,"probe_status":200,"protected":false},"expected":"FAIL"},
+    {"id":"HTTP-V3-05","scenario":"ambiguous_protection_404","overrides":{"classic_status":404,"probe_status":403,"protected":false},"expected":"UNKNOWN"},
+    {"id":"HTTP-V3-06","scenario":"deletion_only","overrides":{"classic_status":404,"probe_status":200,"protected":true,"rules":[{"type":"deletion"}]},"expected":"FAIL"},
+    {"id":"HTTP-V3-07","scenario":"force_push_only","overrides":{"classic_status":404,"probe_status":200,"protected":true,"rules":[{"type":"non_fast_forward"}]},"expected":"FAIL"},
+    {"id":"HTTP-V3-08","scenario":"ruleset_review","overrides":{"classic_status":404,"probe_status":200,"protected":true,"rules":[{"type":"pull_request","parameters":{"required_approving_review_count":1},"ruleset_id":7,"ruleset_source_type":"Repository","ruleset_source":"example/repo"}]},"expected":"PASS"},
+    {"id":"HTTP-V3-09","scenario":"ruleset_bypass","overrides":{"classic_status":404,"probe_status":200,"protected":true,"rules":[{"type":"pull_request","parameters":{"required_approving_review_count":1},"ruleset_id":7,"ruleset_source_type":"Repository","ruleset_source":"example/repo"}],"bypass":[{"actor_id":1}]},"expected":"UNKNOWN"},
+    {"id":"HTTP-V3-10","scenario":"ruleset_identity_mismatch","overrides":{"classic_status":404,"probe_status":200,"protected":true,"rules":[{"type":"pull_request","parameters":{"required_approving_review_count":1},"ruleset_id":7,"ruleset_source_type":"Repository","ruleset_source":"example/repo"}],"details_id":8},"expected":"UNKNOWN"},
+    {"id":"HTTP-V3-11","scenario":"inaccessible_branch","overrides":{"branch_status":404},"expected":"UNKNOWN"},
+    {"id":"HTTP-V3-12","scenario":"incomplete_rules","overrides":{"rules_status":403},"expected":"UNKNOWN"}
+  ]
+}

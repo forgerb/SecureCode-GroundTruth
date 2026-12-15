@@ -1,0 +1,8 @@
+{
+  "dataset": "data/ground_truth/gh002_v3_http_synthetic.json",
+  "case_count": 12,
+  "file_sha256": "c4becff9fabdecbad92190b880f3ccc0bd8dc47c307161c41b05b38c5d0e57ac",
+  "classification": "synthetic",
+  "approval": "internal-owner-2026-12-15",
+  "status": "frozen-before-comparison"
+}
