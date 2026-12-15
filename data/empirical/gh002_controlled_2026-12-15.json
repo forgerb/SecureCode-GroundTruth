@@ -1,0 +1,46 @@
+{
+  "experiment_id": "GH002-CONTROLLED-20261215",
+  "capture_date_utc": "2026-12-15",
+  "product_commit": "3a0491ada7a1c5aa863e44d34ccb8580dbfd2ed3",
+  "product_tree": "clean",
+  "authentication": "GitHub CLI session with repository administration access; token not retained",
+  "cases": [
+    {
+      "case_id": "GH002-REAL-PROTECTED-01",
+      "repository": "forgerb/SecureCode-GT-Protected",
+      "default_branch": "main",
+      "branch_commit": "7e2b71e31fdfa655d56fa11a7ef67d7363753740",
+      "branch_protected": true,
+      "protection_endpoint_status": 200,
+      "repository_rulesets_returned": 0,
+      "reference_status": "PASS",
+      "product_evidence": true,
+      "product_status": "PASS"
+    },
+    {
+      "case_id": "GH002-REAL-UNPROTECTED-01",
+      "repository": "forgerb/SecureCode-GT-Unprotected",
+      "default_branch": "main",
+      "branch_commit": "5eeb2c4229149ee39286bcb64e4730f2d44ddb29",
+      "branch_protected": false,
+      "protection_endpoint_status": 404,
+      "protection_response_message": "Branch not protected",
+      "repository_rulesets_returned": 0,
+      "reference_status": "FAIL",
+      "product_evidence": null,
+      "product_status": "UNKNOWN"
+    },
+    {
+      "case_id": "GH002-REAL-UNAUTHENTICATED-01",
+      "repository": "forgerb/SecureCode-GT-Protected",
+      "default_branch": "main",
+      "branch_commit": "7e2b71e31fdfa655d56fa11a7ef67d7363753740",
+      "authentication": "none",
+      "branch_protected_reference": true,
+      "protection_endpoint_status": 401,
+      "reference_status": "UNKNOWN",
+      "product_evidence": null,
+      "product_status": "UNKNOWN"
+    }
+  ]
+}
