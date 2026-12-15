@@ -44,3 +44,20 @@ jobs:
         run: |
           test -f artifacts/ground_truth_validation.json
           test -f artifacts/ground_truth_validation.md
+
+  current-product:
+    name: Compatibility with SecureCode main (diagnostic)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/checkout@v4
+        with:
+          repository: Medalcode/SecureCode
+          ref: main
+          path: SecureCode
+      - run: pip install pytest -e ./SecureCode
+      - run: python -m pytest tests/ -v

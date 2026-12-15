@@ -10,6 +10,7 @@ def oracle_label(approvals, dismiss_stale):
     return "FAIL"
 
 def generate_cases():
+    rng = random.Random(42)
     cases = []
     case_id_counter = 1
     
@@ -34,7 +35,7 @@ def generate_cases():
     for _ in range(15):
         add_case("PASS - approvals=2, dismiss=true", 2, True)
     for _ in range(20):
-        add_case("PASS - approvals>2, dismiss=true", random.randint(3, 6), True)
+        add_case("PASS - approvals>2, dismiss=true", rng.randint(3, 6), True)
         
     # Generate 35 FAIL cases
     # approvals = 0, dismiss = True (10)
@@ -45,18 +46,18 @@ def generate_cases():
         add_case("FAIL - approvals=1, dismiss=true", 1, True)
     # approvals >= 2, dismiss = False (10)
     for _ in range(10):
-        add_case("FAIL - approvals>=2, dismiss=false", random.randint(2, 6), False)
+        add_case("FAIL - approvals>=2, dismiss=false", rng.randint(2, 6), False)
     # approvals < 2, dismiss = False (5)
     for _ in range(5):
-        add_case("FAIL - multiple violations", random.randint(0, 1), False)
+        add_case("FAIL - multiple violations", rng.randint(0, 1), False)
         
     # Generate 35 UNKNOWN cases
     # approvals = None, dismiss = True/False (15)
     for _ in range(15):
-        add_case("UNKNOWN - missing approvals", None, random.choice([True, False]))
+        add_case("UNKNOWN - missing approvals", None, rng.choice([True, False]))
     # approvals >= 0, dismiss = None (15)
     for _ in range(15):
-        add_case("UNKNOWN - missing dismiss_stale", random.randint(0, 6), None)
+        add_case("UNKNOWN - missing dismiss_stale", rng.randint(0, 6), None)
     # both None (5)
     for _ in range(5):
         add_case("UNKNOWN - missing both", None, None)
@@ -67,8 +68,7 @@ def main():
     cases = generate_cases()
     
     # Shuffle for a realistic benchmark (fixed seed for reproducibility)
-    random.seed(42)
-    random.shuffle(cases)
+    random.Random(42).shuffle(cases)
     
     dataset = {
         "dataset_name": "GH-001 Synthetic Benchmark 100+",
