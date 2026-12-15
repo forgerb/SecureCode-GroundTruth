@@ -1,0 +1,14 @@
+{
+  "experiment_id": "GH002-V3-HTTP-E0E4495",
+  "product_commit": "e0e44956e78eebe1b724c620d8f14d9ebfec6ea8",
+  "capture_date_utc": "2026-12-15",
+  "scope": "in-process HTTP with real GitHub; service authentication, authorization and persistence replaced",
+  "cases": [
+    {"case_id":"V3-HTTP-01","repository":"forgerb/SecureCode-GT-Protected","access":"admin","expected":"UNKNOWN","actual":"UNKNOWN"},
+    {"case_id":"V3-HTTP-02","repository":"forgerb/SecureCode-GT-Unprotected","access":"admin","expected":"FAIL","actual":"FAIL"},
+    {"case_id":"V3-HTTP-03","repository":"forgerb/SecureCode-GT-Protected","access":"none","expected":"UNKNOWN","actual":"UNKNOWN"},
+    {"case_id":"V3-HTTP-04","repository":"forgerb/SecureCode-GT-Unprotected","access":"none","expected":"UNKNOWN","actual":"UNKNOWN"},
+    {"case_id":"V3-HTTP-05","repository":"forgerb/SecureCode-GT-Protected","access":"authenticated-nonowner","expected":"UNKNOWN","actual":"UNKNOWN"},
+    {"case_id":"V3-HTTP-06","repository":"forgerb/SecureCode-GT-Unprotected","access":"authenticated-nonowner","expected":"UNKNOWN","actual":"UNKNOWN"}
+  ]
+}
