@@ -59,7 +59,7 @@ def test_gh001_rejects_invalid_evidence(approvals, dismiss):
         gh001(approvals, dismiss)
 
 
-@pytest.mark.parametrize("branch,protection,expected", [("main", True, "PASS"), ("main", False, "FAIL"), ("main", None, "UNKNOWN"), ("", True, "UNKNOWN"), (None, False, "UNKNOWN")])
+@pytest.mark.parametrize("branch,protection,expected", [("main", True, "PASS"), ("main", False, "FAIL"), ("main", None, "UNKNOWN"), ("", True, "UNKNOWN"), ("  ", True, "UNKNOWN"), (None, False, "UNKNOWN")])
 def test_gh002_requires_identifiable_branch(branch, protection, expected):
     assert gh002(branch, protection) == expected
 

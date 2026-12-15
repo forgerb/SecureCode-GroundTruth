@@ -1,0 +1,36 @@
+diff --git a/src/securecode/engine/evaluator.py b/src/securecode/engine/evaluator.py
+index 48bc296..9742ac4 100644
+--- a/src/securecode/engine/evaluator.py
++++ b/src/securecode/engine/evaluator.py
+@@ -35,6 +35,8 @@ def evaluate_gh001(evidence: GH001Evidence | None, rule_definition: RuleDefiniti
+ 
+ def evaluate_gh002(evidence: GH002Evidence | None, rule_definition: RuleDefinition | None = None) -> EvaluationStatus:
+     """Evaluate GH-002 using canonical rule configuration."""
++    if evidence is None or not isinstance(evidence.default_branch, str) or not evidence.default_branch.strip():
++        return EvaluationStatus.UNKNOWN
+     rule_def = rule_definition or get_rule_definition("GH-002.json")
+     return evaluate_rule(rule_def, evidence)
+ 
+diff --git a/tests/unit/test_gh002_missing_branch_guard.py b/tests/unit/test_gh002_missing_branch_guard.py
+new file mode 100644
+index 0000000..3ef119a
+--- /dev/null
++++ b/tests/unit/test_gh002_missing_branch_guard.py
+@@ -0,0 +1,17 @@
++"""A protection state cannot be attributed to an unidentified default branch."""
++
++import pytest
++
++from securecode.engine.evaluator import EvaluationStatus, evaluate_gh002
++from securecode.models.gh002 import GH002Evidence
++
++
++@pytest.mark.parametrize("branch", ["", " ", None])
++@pytest.mark.parametrize("protection", [True, False, None])
++def test_missing_branch_is_unknown(branch, protection):
++    assert evaluate_gh002(GH002Evidence(default_branch=branch, protection_enabled=protection)) == EvaluationStatus.UNKNOWN
++
++
++@pytest.mark.parametrize("protection,expected", [(True, EvaluationStatus.PASS), (False, EvaluationStatus.FAIL), (None, EvaluationStatus.UNKNOWN)])
++def test_known_branch_retains_three_state_semantics(protection, expected):
++    assert evaluate_gh002(GH002Evidence(default_branch="main", protection_enabled=protection)) == expected

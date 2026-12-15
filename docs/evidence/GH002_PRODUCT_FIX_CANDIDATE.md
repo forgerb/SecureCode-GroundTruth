@@ -1,0 +1,7 @@
+# GH-002: candidato para rama predeterminada ausente
+
+Se preparó un cambio en una copia aislada de SecureCode, base `3a0491ada7a1c5aa863e44d34ccb8580dbfd2ed3`, commit local `dfa31a76ab613aa1a7e4077c467d979467bf0707`, rama local `fix/gh002-missing-default-branch`. El parche reproducible está en `patches/securecode-gh002-missing-branch.patch`. No está publicado ni integrado en el repositorio del producto.
+
+El evaluador devuelve UNKNOWN cuando la rama es nula, vacía, solo espacios o de tipo distinto de string; con rama válida conserva el tratamiento existente de los tres estados. Esto corrige las dos discrepancias diagnosticadas de rama vacía sin convertir 404 a FAIL. En la copia aislada pasaron 19 pruebas unitarias de GH-002 y 26 pruebas de diagnóstico HTTP de GroundTruth. El CI remoto de GroundTruth continúa probando el `main` publicado del producto y puede seguir mostrando los dos fallos hasta integrar la corrección allí. El parche debe revisarse en el producto, incluida la consistencia de explicaciones y snapshots de reglas, antes de desplegarse.
+
+El 15 de diciembre de 2026, la consulta autenticada de reglas activas por rama devolvió una lista vacía tanto para `SecureCode-GT-Protected/main` como para `SecureCode-GT-Unprotected/main`, aunque la primera tiene protección clásica y la segunda no. Una lista vacía de reglas por sí sola no sustituye la consulta de protección clásica ni resuelve la ambigüedad de permisos. El escenario FAIL frente a UNKNOWN sigue abierto.
