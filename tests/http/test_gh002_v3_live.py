@@ -54,6 +54,9 @@ def live_api(monkeypatch):
     ("SecureCode-GT-Unprotected", None, "UNKNOWN"),
     ("SecureCode-GT-Protected", "GT_LIMITED_TOKEN", "UNKNOWN"),
     ("SecureCode-GT-Unprotected", "GT_LIMITED_TOKEN", "UNKNOWN"),
+    ("SecureCode-GT-Ruleset", "GT_ADMIN_TOKEN", "PASS"),
+    ("SecureCode-GT-Ruleset", None, "UNKNOWN"),
+    ("SecureCode-GT-Ruleset", "GT_LIMITED_TOKEN", "UNKNOWN"),
 ])
 def test_live_v3_http_evaluation(live_api, repo, token_env, expected):
     client, token = live_api
