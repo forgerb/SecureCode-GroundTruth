@@ -1,0 +1,9 @@
+{
+  "contract": "GH-002-effective-v3-internal",
+  "dataset": "data/ground_truth/gh002_effective_v3.json",
+  "case_count": 15,
+  "file_sha256": "5b1013c2982d66bf9b725a15eeae4a04cbf242c83a4c378daaf5b6e05abe4640",
+  "case_type": "synthetic",
+  "approval": "project-owner-internal-2026-12-15",
+  "status": "frozen-before-product-benchmark"
+}

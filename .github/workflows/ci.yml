@@ -7,6 +7,38 @@ on:
     branches: [ main ]
 
 jobs:
+  gh002-v3-domain:
+    name: GH-002 v3 experimental domain benchmark
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/checkout@v4
+        with:
+          repository: Medalcode/SecureCode
+          ref: bb7b556df4614a7f681f8c891f2054edc7eb11e4
+          path: SecureCodeV3
+      - run: pip install pytest -e ./SecureCodeV3
+      - run: python -m pytest tests/unit/test_gh002_effective_oracle.py -v
+      - name: Verify internally approved GH-001 v2 dataset
+        run: python -m pytest tests/unit/test_gh001_v2_dataset.py -v
+      - name: Run internally approved v2 benchmark
+        run: python benchmark/run_v2.py --product-repo ./SecureCodeV3 --require-all-controls > v2-candidate.json
+      - name: Test frozen GH-002 v3 HTTP cases
+        env:
+          RUN_GH002_V3_SYNTHETIC: "1"
+        run: python -m pytest tests/http/test_gh002_v3_synthetic.py -v
+      - run: python benchmark/run_gh002_effective_v3.py --product-repo ./SecureCodeV3 > gh002-v3-domain.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gh002-v3-domain
+          path: |
+            gh002-v3-domain.json
+            v2-candidate.json
+          if-no-files-found: error
+
   validate:
     name: Validate Datasets & Execute Benchmark
     runs-on: ubuntu-latest

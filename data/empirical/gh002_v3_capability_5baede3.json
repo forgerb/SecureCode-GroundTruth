@@ -1,0 +1,14 @@
+{
+  "experiment_id": "GH002-V3-CAPABILITY-5BAEDE3",
+  "product_commit": "5baede3f6f4537f5cfbd7eef4b8b86c462dc28e1",
+  "capture_date_utc": "2026-12-15",
+  "scope": "read-only acquisition and deterministic engine; no HTTP API or PostgreSQL",
+  "cases": [
+    {"case_id":"V3-CAP2-01","repository":"forgerb/SecureCode-GT-Protected","authenticated":true,"reference":"UNKNOWN","actual":"UNKNOWN","reason":"administrator bypass remains possible"},
+    {"case_id":"V3-CAP2-02","repository":"forgerb/SecureCode-GT-Protected","authenticated":false,"reference":"UNKNOWN","actual":"UNKNOWN","reason":"classic protection unavailable without token"},
+    {"case_id":"V3-CAP2-03","repository":"forgerb/SecureCode-GT-Unprotected","authenticated":true,"reference":"FAIL","actual":"FAIL","reason":"classic 404, positive administration-read control and consistent branch and rules observations"},
+    {"case_id":"V3-CAP2-04","repository":"forgerb/SecureCode-GT-Unprotected","authenticated":false,"reference":"UNKNOWN","actual":"UNKNOWN","reason":"administrative read capability not established"},
+    {"case_id":"V3-CAP2-05","repository":"forgerb/SecureCode-GT-Protected","authenticated":true,"principal":"nonowner","reference":"UNKNOWN","actual":"UNKNOWN","reason":"authenticated actor without administration access"},
+    {"case_id":"V3-CAP2-06","repository":"forgerb/SecureCode-GT-Unprotected","authenticated":true,"principal":"nonowner","reference":"UNKNOWN","actual":"UNKNOWN","reason":"capability probe returned 403; account lacks administration access"}
+  ]
+}

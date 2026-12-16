@@ -1,0 +1,12 @@
+{
+  "experiment_id": "GH002-V3-CAPABILITY-20261215",
+  "product_commit": "2a7baff8a943a12606b69e53e1baf91019203c6f",
+  "capture_date_utc": "2026-12-15",
+  "scope": "read-only acquisition and deterministic engine; no HTTP API or PostgreSQL",
+  "cases": [
+    {"case_id":"V3-CAP-01","repository":"forgerb/SecureCode-GT-Protected","authenticated":true,"reference":"UNKNOWN","actual":"UNKNOWN","reason":"PR and review present; admin bypass remains possible"},
+    {"case_id":"V3-CAP-02","repository":"forgerb/SecureCode-GT-Protected","authenticated":false,"reference":"UNKNOWN","actual":"UNKNOWN","reason":"classic protection unavailable without token"},
+    {"case_id":"V3-CAP-03","repository":"forgerb/SecureCode-GT-Unprotected","authenticated":true,"reference":"FAIL","actual":"FAIL","reason":"classic 404 plus positive same-repository administration-read probe and complete applicable rules"},
+    {"case_id":"V3-CAP-04","repository":"forgerb/SecureCode-GT-Unprotected","authenticated":false,"reference":"UNKNOWN","actual":"UNKNOWN","reason":"administrative read capability not established"}
+  ]
+}
