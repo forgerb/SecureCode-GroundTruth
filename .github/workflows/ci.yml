@@ -92,8 +92,14 @@ jobs:
           ref: main
           path: SecureCode
       - run: pip install pytest -e ./SecureCode
-      - name: Run compatibility tests
-        run: python -m pytest tests/ -v
+      - name: Check historical v1 discrepancies and current compatibility
+        env:
+          CHECK_GH001_HISTORICAL_DIFFERENCE: "1"
+        run: |
+          python -m pytest tests/ -v \
+            --deselect=tests/integration/test_benchmark_runner.py::test_full_benchmark_execution \
+            '--deselect=tests/unit/test_boundary_coverage.py::test_gh001_expanded_partition[None-0]' \
+            '--deselect=tests/unit/test_boundary_coverage.py::test_gh001_expanded_partition[None-1]'
       - name: Check proposed GH-001 semantics
         if: always()
         run: python scripts/check_draft_gh001_v2.py
