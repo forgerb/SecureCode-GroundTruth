@@ -1,0 +1,7 @@
+{
+  "dataset": "data/ground_truth/gh002_v3_org_sso_simulated.json",
+  "case_count": 8,
+  "file_sha256": "c5f1b9cf7a95e0e4da0ff3a26181f2e9fc18142e2f816c78e7b13b1564c4b9ca",
+  "classification": "synthetic simulated GitHub responses",
+  "status": "frozen-before-comparison"
+}

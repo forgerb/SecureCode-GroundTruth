@@ -1,0 +1,14 @@
+{
+  "version": "1.0",
+  "classification": "synthetic simulated GitHub; in-process service authentication and persistence substituted",
+  "cases": [
+    {"id":"ORG-01","scenario":"inherited_review_no_bypass","overrides":{},"expected":"PASS"},
+    {"id":"ORG-02","scenario":"inherited_bypass","overrides":{"bypass":[{"actor_id":1,"actor_type":"Team"}]},"expected":"UNKNOWN"},
+    {"id":"ORG-03","scenario":"inherited_details_sso_403","overrides":{"details_status":403},"expected":"UNKNOWN"},
+    {"id":"ORG-04","scenario":"bypass_not_visible","overrides":{"omit_bypass":true},"expected":"UNKNOWN"},
+    {"id":"ORG-05","scenario":"unexpected_other_organization","overrides":{"rule_source":"other-org","details_source":"other-org"},"expected":"UNKNOWN"},
+    {"id":"ORG-06","scenario":"rules_listing_sso_403","overrides":{"rules_status":403},"expected":"UNKNOWN"},
+    {"id":"ORG-07","scenario":"organization_details_identity_mismatch","overrides":{"details_source":"other-org"},"expected":"UNKNOWN"},
+    {"id":"ORG-08","scenario":"classic_protection_sso_403","overrides":{"classic_status":403},"expected":"UNKNOWN"}
+  ]
+}
